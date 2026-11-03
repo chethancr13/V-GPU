@@ -1,21 +1,5 @@
 # ⚡ V-GPU: Virtual GPU Hypervisor & Autonomous Compute Engine
 
-<p align="center">
-  <img src="frontend/public/images/vgpu_cluster_3d.png" alt="V-GPU 3D Cluster Visualizer" width="850px" style="border-radius: 12px; box-shadow: 0 8px 30px rgba(0,0,0,0.4);" />
-</p>
-
-<p align="center">
-  <strong>High-Performance Multi-Tenant GPU Virtualization, Hardware Slicing, and Green Compute Management Engine</strong>
-</p>
-
-<p align="center">
-  <a href="#-architecture"><img src="https://img.shields.io/badge/Architecture-Distributed%20Hypervisor-blue?style=for-the-badge&logo=micro-editor" alt="Architecture" /></a>
-  <a href="#-tech-stack"><img src="https://img.shields.io/badge/Backend-FastAPI%20%7C%20Python%203.11+-009688?style=for-the-badge&logo=fastapi" alt="FastAPI" /></a>
-  <a href="#-tech-stack"><img src="https://img.shields.io/badge/Frontend-React%2018%20%7C%20Vite%20%7C%20Three.js-61DAFB?style=for-the-badge&logo=react" alt="React" /></a>
-  <a href="#-tech-stack"><img src="https://img.shields.io/badge/Desktop-Tauri%20v2%20%7C%20Rust-FFC107?style=for-the-badge&logo=tauri" alt="Tauri" /></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-green?style=for-the-badge" alt="License" /></a>
-</p>
-
 ---
 
 ## 🌟 Overview
@@ -28,19 +12,18 @@ By partitioning physical GPUs into dynamic, memory-isolated virtual slices (vGPU
 
 ## 🚀 Key Features
 
-- **🧩 Dynamic vGPU Slicing & Isolation**: Partition physical GPU compute cores and VRAM dynamically across concurrent processes with strict memory bounds and fair-share scheduling.
-- **⚡ Native Cross-Platform Desktop & Web**: Operate seamlessly via a web interface or as a high-performance native desktop application powered by **Tauri v2** (Rust + WebKit).
-- **🦙 100% Offline AI Assistant (Qwen 2.5 & Ollama)**: Zero external cloud API calls. Integrated local Retrieval-Augmented Generation (RAG) over the entire codebase, technical documentation, and telemetry logs.
-- **🌐 3D Interactive Tactical Data Center**: Photorealistic Three.js / WebGL visualization of GPU rack topologies, accelerator boards, blade servers, and thermal distribution.
-- **🌱 Green Computing & Thermal Optimization**: Real-time water-consumption forecasting and solar/EV microgrid load balancing for data centers.
-- **📊 Enterprise Telemetry Pipeline**: Built-in Prometheus metrics export and pre-provisioned Grafana dashboards tracking token consumption, temperature, memory pressure, and slice utilization.
-- **🐳 Zero-Config Docker Sandbox**: Automated container lifecycle management, image compilation, and Docker clock-drift auto-synchronization for host systems.
+- ** Dynamic vGPU Slicing & Isolation**: Partition physical GPU compute cores and VRAM dynamically across concurrent processes with strict memory bounds and fair-share scheduling.
+- ** Native Cross-Platform Desktop & Web**: Operate seamlessly via a web interface or as a high-performance native desktop application powered by **Tauri v2** (Rust + WebKit).
+- ** 100% Offline AI Assistant (Qwen 2.5 & Ollama)**: Zero external cloud API calls. Integrated local Retrieval-Augmented Generation (RAG) over the entire codebase, technical documentation, and telemetry logs.
+- ** 3D Interactive Tactical Data Center**: Photorealistic Three.js / WebGL visualization of GPU rack topologies, accelerator boards, blade servers, and thermal distribution.
+- ** Green Computing & Thermal Optimization**: Real-time water-consumption forecasting and solar/EV microgrid load balancing for data centers.
+- ** Enterprise Telemetry Pipeline**: Built-in Prometheus metrics export and pre-provisioned Grafana dashboards tracking token consumption, temperature, memory pressure, and slice utilization.
+- ** Zero-Config Docker Sandbox**: Automated container lifecycle management, image compilation, and Docker clock-drift auto-synchronization for host systems.
 
 ---
 
 ## 📐 Architecture
 
-```mermaid
 flowchart TD
     subgraph ClientLayer ["Client Layer"]
         A[Tauri Desktop App / React Web UI]
@@ -80,7 +63,7 @@ flowchart TD
 
 ---
 
-## 💻 Tech Stack
+## Tech Stack
 
 | Domain | Technologies |
 | :--- | :--- |
@@ -93,7 +76,7 @@ flowchart TD
 
 ---
 
-## 🏁 Quick Start
+##  Quick Start
 
 ### Prerequisites
 - **Python**: Version `3.11` or higher
