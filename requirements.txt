@@ -1,0 +1,16 @@
+fastapi
+uvicorn[standard]
+sqlalchemy
+websockets
+numpy
+pyopengl
+opencv-python
+moderngl
+pillow
+asyncio
+docker
+requests
+ollama
+prometheus-client
+pandas
+python-multipart
