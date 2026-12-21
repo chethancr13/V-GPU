@@ -841,8 +841,8 @@ function SignalDataParticles({ active = true }) {
   )
 }
 
-// Full Assembled 3D Board Model
-function AcceleratorBoardModel({
+// Full Assembled 3D Board Model (Exported for Fluid/Stress FEA reuse)
+export function AcceleratorBoardModel({
   exploded = 0,
   viewMode = 'normal',
   selectedPart,

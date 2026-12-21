@@ -3694,4 +3694,95 @@ function ControlCenter({ theme = 'light', isActive = true }) {
   )
 }
 
+/* ─────────────────── EXPORTED 3D DATA CENTER SCENE FOR FLUID & STRESS FEA ─────────────────── */
+export function ControlCenterDataCenterScene({
+  isDarkMode = false,
+  showThermal = true,
+  showPipelines = true,
+  showShell = true,
+  showCeiling = false,
+  heatScale = 1.0,
+  stressMode = false,
+  selectedRack = null,
+  onSelectRack,
+}) {
+  const serversList = useMemo(() => [
+    { id: 'rack-gpu-0', name: 'GPU-HOST-01', type: 'gpu', gpuId: 0, label: 'ALPHA HOST', model: 'NVIDIA H100 v3 (32GB)', powerLimit: 350 },
+    { id: 'rack-gpu-1', name: 'GPU-HOST-02', type: 'gpu', gpuId: 1, label: 'BETA HOST', model: 'NVIDIA H100 v3 (32GB)', powerLimit: 350 },
+    { id: 'rack-gpu-2', name: 'GPU-HOST-03', type: 'gpu', gpuId: 0, label: 'GAMMA HOST', model: 'NVIDIA H100 v3 (32GB)', powerLimit: 350 },
+    { id: 'rack-gpu-3', name: 'GPU-HOST-04', type: 'gpu', gpuId: 1, label: 'DELTA HOST', model: 'NVIDIA H100 v3 (32GB)', powerLimit: 350 },
+    { id: 'rack-gpu-4', name: 'GPU-HOST-05', type: 'gpu', gpuId: 0, label: 'EPSILON HOST', model: 'NVIDIA GH200 (64GB)', powerLimit: 450 },
+    { id: 'rack-scheduler', name: 'TASK SCHEDULER', type: 'scheduler', label: 'CONTROL CORE' },
+    { id: 'rack-storage', name: 'NVMe ARRAY', type: 'storage', label: 'BLOCK STORAGE' },
+    { id: 'rack-pdu-1', name: 'PDU-A', type: 'pdu', label: 'POWER DIST A', phase: 'A', capacity: 60 },
+    { id: 'rack-pdu-2', name: 'PDU-B', type: 'pdu', label: 'POWER DIST B', phase: 'B', capacity: 60 },
+    { id: 'rack-ups', name: 'MAIN UPS', type: 'ups', label: 'UPS SYSTEM', rating: 500, batteryLevel: 88, load: 62 },
+    { id: 'rack-generator', name: 'DIESEL GEN', type: 'generator', label: 'BACKUP GEN', rating: 600, fuelLevel: 91, rpm: stressMode ? 1800 : 0 },
+    { id: 'rack-battery', name: 'BATTERY BANK', type: 'battery', label: 'LI-ION BANK', chargeLevel: 84, temp: 31 },
+    { id: 'rack-chiller', name: 'COOLANT CHILLER', type: 'chiller', label: 'WATER CHILLER' },
+    { id: 'rack-quantum', name: 'QPU-CORE-01', type: 'quantum', label: 'QUANTUM AI CORE', model: '1,024-Qubit Dilution Cryo QPU' },
+    { id: 'crac-01', name: 'CRAC Unit A', type: 'crac', label: 'COOLING A' },
+    { id: 'crac-02', name: 'CRAC Unit B', type: 'crac', label: 'COOLING B' },
+  ], [stressMode])
+
+  const rackPositions = useMemo(() => ({
+    'rack-gpu-0': [-4.5, 0, -4],
+    'rack-gpu-1': [-4.5, 0, 4],
+    'rack-gpu-2': [-1.5, 0, -4],
+    'rack-gpu-3': [-1.5, 0, 4],
+    'rack-gpu-4': [-3.0, 0, 0],
+    'rack-scheduler': [2.5, 0, -2],
+    'rack-storage': [2.5, 0, 3],
+    'rack-quantum': [7, 0, -7],
+    'rack-pdu-1': [-12, 0, -5],
+    'rack-pdu-2': [-12, 0, 5],
+    'rack-ups': [-14, 0, 0],
+    'rack-generator': [-16, 0, 4],
+    'rack-battery': [-14, 0, -5],
+    'rack-chiller': [14, 0, 0],
+    'crac-01': [12, 0, -5],
+    'crac-02': [12, 0, 5],
+  }), [])
+
+  const rackPosArray = useMemo(() => serversList.map(s => ({ ...s, pos: rackPositions[s.id] })), [serversList, rackPositions])
+
+  const gpuTemps = useMemo(() => [
+    Math.min(92, 46 * heatScale),
+    Math.min(90, 44 * heatScale),
+    Math.min(94, 50 * heatScale),
+    Math.min(89, 43 * heatScale),
+    Math.min(95, 52 * heatScale),
+  ], [heatScale])
+
+  return (
+    <group>
+      <DataCenterFloor isDarkMode={isDarkMode} />
+      <ProfessionalDatacenterPipelines />
+      {showShell && <BuildingShell isDarkMode={isDarkMode} />}
+      {showCeiling && <Ceiling />}
+      <OverheadBusway />
+      <OverheadCableTray rackPositions={rackPosArray} />
+      <ThermalHeatMap rackPositions={rackPosArray} gpuTemps={gpuTemps} visible={showThermal} />
+      <HeatColumns rackPositions={rackPosArray} gpuTemps={gpuTemps} visible={showThermal} />
+      <AirflowStreams rackPositions={rackPosArray} gpuTemps={gpuTemps} visible={showThermal} />
+      <HeatGlowHalos rackPositions={rackPosArray} gpuTemps={gpuTemps} visible={showThermal} />
+      <FireSuppression />
+      <QuantumInterconnect />
+      <BIMPipelineModel visible={showPipelines} />
+      {serversList.map(rack => (
+        <ServerRack
+          key={rack.id}
+          position={rackPositions[rack.id]}
+          rackData={rack}
+          isSelected={selectedRack === rack.id}
+          onClick={() => onSelectRack?.(rack)}
+          gpuTemp={rack.type === 'gpu' ? gpuTemps[rack.gpuId % gpuTemps.length] : null}
+          gpuUtil={rack.type === 'gpu' ? Math.min(99, Math.round(52 * heatScale)) : 0}
+          isStressed={rack.type === 'gpu' && (stressMode || heatScale > 1.15)}
+        />
+      ))}
+    </group>
+  )
+}
+
 export default ControlCenter

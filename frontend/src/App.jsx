@@ -1,12 +1,11 @@
 import { useState, useEffect, useCallback, lazy, Suspense } from 'react'
-import CatWalker from './components/PixelCatWalker'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { MetricsProvider } from './contexts/MetricsContext'
 import {
   LayoutDashboard, Server,
   Image as ImageIcon, Settings,
   HelpCircle, Bell, Search, Cpu as CpuIcon, Activity, Network, Droplet,
-  Sun, Moon, Monitor, Bot, Zap, Gauge, Shield
+  Sun, Moon, Monitor, Bot, Zap, Gauge, Shield, Compass
 } from 'lucide-react'
 
 // Dashboard is eagerly loaded (visible on startup)
@@ -26,6 +25,7 @@ const ProjectAIChatbot = lazy(() => import('./components/ProjectAIChatbot'))
 const BoltAccelerator3D = lazy(() => import('./components/BoltAccelerator3D'))
 const TacticalDataCenter3D = lazy(() => import('./components/TacticalDataCenter3D'))
 const MonitoringDashboard = lazy(() => import('./components/MonitoringDashboard'))
+const FluidStressCADStudio = lazy(() => import('./components/FluidStressCADStudio'))
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -81,6 +81,7 @@ function App() {
       import('./components/BoltAccelerator3D')
       import('./components/TacticalDataCenter3D')
       import('./components/MonitoringDashboard')
+      import('./components/FluidStressCADStudio')
     }
     if (typeof window !== 'undefined') {
       if ('requestIdleCallback' in window) {
@@ -111,9 +112,6 @@ function App() {
 
   const isDark = theme === 'dark'
 
-  // Cat walker easter egg
-  const [showCat, setShowCat] = useState(false)
-
   //  Navigation Tabs 
   const tabs = [
     { id: 'dashboard', name: 'Dashboard', icon: LayoutDashboard, component: Dashboard },
@@ -129,7 +127,9 @@ function App() {
     { id: 'tactical_dc', name: 'Tactical Portable DC', icon: Shield, component: TacticalDataCenter3D },
   ]
 
-  const ActiveComponent = tabs.find(tab => tab.id === activeTab)?.component
+  const ActiveComponent = activeTab === 'fluid_stress_cad'
+    ? FluidStressCADStudio
+    : tabs.find(tab => tab.id === activeTab)?.component
 
   return (
     <QueryClientProvider client={queryClient}>
@@ -337,14 +337,15 @@ function App() {
                   {isDark ? <Sun size={16} /> : <Moon size={16} />}
                 </button>
 
-                {/* Cat Walker Toggle Button */}
+                {/* Fluid, Stress & CAD Icon Button (replaces Cat button) */}
                 <button
-                  onClick={() => setShowCat(prev => !prev)}
-                  title={showCat ? 'Stop the cat 🛑' : 'Release the cat! 🐱'}
+                  onClick={() => setActiveTab('fluid_stress_cad')}
+                  title="Fluid, Stress & CAD Studio"
+                  aria-label="Fluid, Stress & CAD Studio"
                   style={{
-                    background: showCat ? '#D4A36A' : 'var(--gray)',
-                    border: showCat ? '1px solid #D4A36A' : '1px solid var(--border)',
-                    color: showCat ? '#fff' : 'var(--text-secondary)',
+                    background: activeTab === 'fluid_stress_cad' ? 'var(--accent)' : 'var(--gray)',
+                    border: activeTab === 'fluid_stress_cad' ? '1px solid var(--accent)' : '1px solid var(--border)',
+                    color: activeTab === 'fluid_stress_cad' ? '#000' : 'var(--text-secondary)',
                     cursor: 'pointer',
                     display: 'flex',
                     alignItems: 'center',
@@ -352,23 +353,21 @@ function App() {
                     width: '32px',
                     height: '32px',
                     borderRadius: '6px',
-                    transition: 'all 0.25s ease',
-                    fontSize: '16px',
-                    transform: showCat ? 'scale(1.1)' : 'scale(1)',
-                    boxShadow: showCat ? '0 0 14px rgba(212, 163, 106, 0.6)' : 'none',
+                    transition: 'all 0.15s ease',
+                    boxShadow: activeTab === 'fluid_stress_cad' ? '0 0 12px var(--accent-glow)' : 'none',
                   }}
                   onMouseEnter={e => {
-                    e.currentTarget.style.borderColor = '#D4A36A'
-                    e.currentTarget.style.boxShadow = '0 0 10px rgba(212, 163, 106, 0.4)'
-                    e.currentTarget.style.transform = 'scale(1.15)'
+                    e.currentTarget.style.borderColor = 'var(--accent)'
+                    if (activeTab !== 'fluid_stress_cad') e.currentTarget.style.color = 'var(--accent)'
                   }}
                   onMouseLeave={e => {
-                    e.currentTarget.style.borderColor = showCat ? '#D4A36A' : 'var(--border)'
-                    e.currentTarget.style.boxShadow = showCat ? '0 0 14px rgba(212, 163, 106, 0.6)' : 'none'
-                    e.currentTarget.style.transform = showCat ? 'scale(1.1)' : 'scale(1)'
+                    if (activeTab !== 'fluid_stress_cad') {
+                      e.currentTarget.style.borderColor = 'var(--border)'
+                      e.currentTarget.style.color = 'var(--text-secondary)'
+                    }
                   }}
                 >
-                  🐾
+                  <Compass size={16} />
                 </button>
 
                 <button style={{ background: 'none', border: 'none', color: 'var(--text-secondary)', cursor: 'pointer', display: 'flex' }}>
@@ -405,9 +404,6 @@ function App() {
             <Suspense fallback={null}>
               <AIComparisonAgent setActiveTab={setActiveTab} />
             </Suspense>
-
-            {/* Cat Walker Easter Egg */}
-            <CatWalker isWalking={showCat} onStop={() => setShowCat(false)} />
           </div>
         </div>
       </MetricsProvider>
