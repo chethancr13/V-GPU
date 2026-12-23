@@ -519,13 +519,14 @@ You are embedded in the V-GPU control plane platform.
                 }
                 if token_usage["total_tokens"] == 0:
                     token_usage["total_tokens"] = token_usage["prompt_tokens"] + token_usage["completion_tokens"]
+                resolved_model = ollama_res.get("model") or target_model
                 return {
                     "answer": ollama_res["text"],
                     "navigate": nav or detected_tab,
                     "metrics_used": ollama_res.get("metrics_used", is_metrics_query),
                     "metrics_snapshot": snapshot if is_metrics_query else None,
                     "session_id": req.session_id,
-                    "engine": f"Qwen 2.5 ({target_model})",
+                    "engine": f"Qwen 2.5 ({resolved_model})",
                     "token_usage": token_usage
                 }
     except Exception as oe:

@@ -83,8 +83,18 @@ class OllamaEngine:
         if not status["running"]:
             return None
 
-        # Resolve model name
-        target_model = model_name or status["active_model"] or self.default_model
+        # Resolve model name against actually installed models
+        installed_models = status.get("models", [])
+        requested_model = model_name or status["active_model"] or self.default_model
+        if installed_models and requested_model not in installed_models:
+            # Prefer a prefix match (e.g. "qwen2.5" -> "qwen2.5:3b"), else active_model
+            prefix_match = next(
+                (m for m in installed_models if m.startswith(f"{requested_model}:")),
+                None
+            )
+            target_model = prefix_match or status["active_model"] or installed_models[0]
+        else:
+            target_model = requested_model
 
         url = f"{self.base_url}/api/chat"
 

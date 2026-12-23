@@ -181,8 +181,12 @@ const AIComparisonAgent = memo(function AIComparisonAgent({ activeTab, setActive
         if (res.ok) {
           const data = await res.json()
           setOllamaStatus(data)
-          if (data.active_model && !localStorage.getItem('vgpu-ollama-model')) {
-            setOllamaModel(data.active_model)
+          if (data.active_model) {
+            const savedModel = localStorage.getItem('vgpu-ollama-model')
+            const hasSaved = savedModel && Array.isArray(data.models) && data.models.includes(savedModel)
+            if (!hasSaved) {
+              setOllamaModel(data.active_model)
+            }
           }
         }
       } catch (e) {

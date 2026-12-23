@@ -75,6 +75,20 @@ def get_python_executable():
                 return candidate
     return sys.executable
 
+def ensure_ollama_running():
+    """Start the existing 'ollama' container if it is stopped."""
+    res = subprocess.run(
+        ["docker", "inspect", "-f", "{{.State.Running}}", "ollama"],
+        stdout=subprocess.PIPE,
+        stderr=subprocess.DEVNULL,
+        text=True,
+    )
+    if res.returncode == 0 and res.stdout.strip() != "true":
+        print(" Starting stopped 'ollama' container...")
+        subprocess.run(["docker", "start", "ollama"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    elif res.returncode == 0:
+        print(" 'ollama' container is already running.")
+
 def main():
     # Set CWD to root directory
     os.chdir(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
@@ -84,6 +98,7 @@ def main():
     else:
         build_worker_image()
         sync_docker_time()
+        ensure_ollama_running()
         
     print(" Starting V-GPU Backend...")
     # Start the backend uvicorn process
