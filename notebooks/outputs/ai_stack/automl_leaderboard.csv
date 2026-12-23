@@ -1,0 +1,4 @@
+name,train_time,inf_time,rmse,mae,r2
+Neural Network (MLP),1.1ms,0.025ms,0.3072,0.2798,0.0281
+Logistic / Linear Regressor,0.3ms,0.002ms,987780019412.0994,863774938026.7356,-1.0049340739845997e+25
+Mean Baseline Model,1.0ms,0.100ms,0.3116,0.2824,0.0

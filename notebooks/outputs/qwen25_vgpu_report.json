@@ -1,0 +1,46 @@
+{
+  "active_model": {
+    "hf_id": "Qwen/Qwen2.5-3B-Instruct",
+    "ollama_tag": "qwen2.5:3b",
+    "params_b": 3.09,
+    "layers": 36,
+    "hidden_size": 2048,
+    "num_heads": 16,
+    "kv_heads": 2,
+    "vocab_size": 151936,
+    "default_tokens_b": 100.0,
+    "context_len": 32768
+  },
+  "active_gpu": {
+    "name": "NVIDIA H100 SXM5 (80GB)",
+    "tflops_fp16": 350.0,
+    "power_w": 700.0,
+    "vram_gb": 80,
+    "price_usd": 30000
+  },
+  "cooling_mode": "liquid",
+  "worked_example_70b_300b": {
+    "model_b": 70.0,
+    "tokens_b": 300.0,
+    "days": 14,
+    "gpu": "H100",
+    "cooling": "liquid",
+    "total_flops": 1.26e+23,
+    "target_tflops": 104166.67,
+    "gpus_needed": 993,
+    "servers_needed": 125,
+    "allocated_gpus": 1000,
+    "cluster_kw": 756.25,
+    "total_mwh": 254.1,
+    "effective_wue": 0.28,
+    "total_water_l": 71148.0,
+    "total_co2_kg": 97828.5,
+    "capex_usd": 30000000
+  },
+  "telemetry_peak_power_kw": 2.9691,
+  "telemetry_peak_temp_c": 88.48,
+  "telemetry_avg_water_l_per_hr": 0.766,
+  "telemetry_total_co2_kg": 1.8274,
+  "sft_train_samples": 127,
+  "sft_val_samples": 23
+}

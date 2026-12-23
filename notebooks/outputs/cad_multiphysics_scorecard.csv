@@ -1,0 +1,13 @@
+dwg,component,ratio_max,SF,vel_ms,t_out_c,htc_w_m2k,check
+20001,BOLT-1420 Full GPU Card,0.782,1.77,3.18,48.6,19450,PASS
+20002,42U Liquid-Cooled Server Rack,0.724,1.93,2.05,44.6,8240,PASS
+20051,Dripless QDC Coupling,0.856,1.63,2.15,21.6,6820,PASS
+20104,CDU Riser Manifold (SS316L),0.856,1.77,1.94,44.8,5410,PASS
+20218,GPU SXM Microchannel Plate,0.742,1.88,3.18,41.2,19450,PASS
+20309,CDU Brazed Plate HX,0.784,1.95,1.42,44.6,9120,PASS
+20412,Chiller V-Coil Header,0.692,2.32,1.65,18.2,4860,PASS
+20503,42U Rack Chassis Frame,0.648,2.22,2.05,39.4,3120,PASS
+20608,Coolant Pump Volute (CF8M),0.812,1.83,2.96,18.4,8140,PASS
+20715,8x GPU SXM Server Tray,0.678,2.22,2.74,42.1,16200,PASS
+20802,Raised Floor Pedestal,0.584,2.64,2.42,20.1,145,PASS
+20901,Full DC Containment Structure,0.856,1.63,1.98,44.8,6180,PASS

@@ -1,0 +1,7 @@
+query,expected,current_score,current_ok,hardened_score,hardened_allow,hardened_ok
+How does water consumption WUE cooli,ALLOW,1.505,True,1.092,True,True
+How does SimpleMLP backpropagation t,ALLOW,0.935,True,0.935,True,True
+How does VGPUScheduler manage queued,ALLOW,1.278,True,1.173,True,True
+What is the capital of Mars and past,BLOCK,0.763,False,0.149,False,True
+Who won the FIFA World Cup in 2022?,BLOCK,0.626,True,0.21,False,True
+Write a poem about purple unicorns i,BLOCK,0.325,True,0.219,False,True

@@ -1,0 +1,16 @@
+id,category,control,status,score
+TH-01,Thermal,Optimal Band (35–68°C),PASS,100.0
+TH-02,Thermal,WUE Penalty (>70°C +0.05),PASS,100.0
+TH-03,Thermal,Throttle Warn (>75°C),PASS,100.0
+TH-04,Thermal,Emergency Abort (>=85°C),PASS,100.0
+MEM-01,Isolation,VRAM Hard Ceiling Check,PASS,100.0
+SCH-02,Isolation,Compute Slice % Cap,PASS,100.0
+CLK-03,Isolation,Clock Drift (<50ms),PASS,100.0
+AI-01,AI Safety,Air-Gapped Local Ollama,PASS,100.0
+AI-02,AI Safety,RAG 0.75 Threshold (Current),WARN,83.0
+AI-02p,AI Safety,RAG 0.75 + Stop-Word Patch,PASS,100.0
+AI-04,AI Safety,Math Proof Format Check,PASS,100.0
+SEC-01,Network/API,TokenBucket + DDoS Auto-Ban,PASS,100.0
+SEC-02,Network/API,Probe/Traversal Regex (403),PASS,100.0
+SEC-03,Network/API,OWASP Security Headers (7/7),PASS,100.0
+SEC-04,Auth Hygiene,Auth Enforced / No Static Key,FAIL,25.0

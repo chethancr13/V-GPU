@@ -1,0 +1,15 @@
+{
+  "rag_files_indexed": 13,
+  "rag_chunks_indexed": 70,
+  "rag_chunk_types": {
+    "text_block": 15,
+    "python_module": 11,
+    "python_class": 16,
+    "python_func": 6,
+    "markdown_section": 22
+  },
+  "sft_examples_built_from_repo": 70,
+  "ollama_running": false,
+  "ollama_active_model": "qwen2.5",
+  "dashboard_png": "/Users/chethanr/Downloads/V-GPU/notebooks/outputs/ai_stack/vgpu_nn_rag_llm_overview.png"
+}

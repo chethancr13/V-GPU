@@ -1,0 +1,18 @@
+{
+  "cad_components_checked": 12,
+  "cad_all_passed": true,
+  "gpu_stress_liquid_peak_tj_c": 71.6,
+  "gpu_stress_air_peak_tj_c": 89.41,
+  "cfd_normal": {
+    "v_max_ms": 4.554,
+    "delta_p_pa": 365.26,
+    "t_max_c": 47.18,
+    "t_exhaust_avg_c": 41.06
+  },
+  "cfd_n_minus_1_fan_fault": {
+    "v_max_ms": 4.505,
+    "delta_p_pa": 297.54,
+    "t_max_c": 51.04,
+    "t_exhaust_avg_c": 43.96
+  }
+}

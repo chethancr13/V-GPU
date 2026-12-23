@@ -1,0 +1,7 @@
+query,top_file,top_title,cosine_sim,kw_boost,hybrid_score,guardrail
+How does water consumption WUE cooling formula work?,FORMULA_SHEET.txt,Block L246-L290,0.516,1.55,2.066,ALLOW -> LLM
+How does SimpleMLP train with backpropagation?,bench_utils.py,class SimpleMLP,0.13,0.8,0.93,ALLOW -> LLM
+How does vector_store hybrid_search rank chunks?,core/chatbot/vector_store.py,class ProjectVectorStore,0.281,0.8,1.081,ALLOW -> LLM
+How does OllamaEngine call qwen2.5 locally?,core/chatbot/ollama_engine.py,class OllamaEngine,0.165,0.8,0.965,ALLOW -> LLM
+How does core/scheduler.py manage queued jobs?,core/scheduler.py,class VGPUScheduler,0.391,1.3,1.691,ALLOW -> LLM
+What is the capital of Mars and recipe for pasta?,FORMULA_SHEET.txt,Block L36-L80,0.341,0.95,1.291,ALLOW -> LLM

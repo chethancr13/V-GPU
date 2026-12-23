@@ -1,0 +1,10 @@
+{
+  "total_checks": 15,
+  "pass_count": 13,
+  "warn_count": 1,
+  "fail_count": 1,
+  "ddos_first_429_req": 61,
+  "ddos_auto_ban_req": 68,
+  "rag_current_accuracy_pct": 83.3,
+  "rag_hardened_accuracy_pct": 100.0
+}

@@ -1,0 +1,6 @@
+component,vel_ms,Re,regime,f_darcy,dp_bar,Nu,htc_w_m2k,pump_w,heat_cap_15C_kw
+GPU Cold Plate (24 ch),1.719,1157.0,Laminar,0.0553,0.155,4.4,1737.0,1.0,2.8
+QDC Coupling,2.096,16047.0,Turbulent,0.02907,0.057,167.4,5862.0,2.41,18.41
+8x GPU Tray Manifold,2.425,19047.0,Turbulent,0.02803,0.239,196.4,6706.0,12.37,22.41
+42U Rack Supply Header,1.907,34226.0,Turbulent,0.02376,0.163,327.0,4885.0,34.63,92.05
+CDU Riser Manifold,0.489,24372.0,Turbulent,0.02483,0.011,236.3,1271.0,4.8,182.11
